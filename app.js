@@ -617,13 +617,13 @@ function gcImgs() { Object.keys(S.img).forEach(id => { const t = tombs['card:' +
 /* ---------- home ---------- */
 function vHome() {
   const ds = decks();
-  if (!ds.length && kShow()) return `<section class="band hband"><div class="wrap home">${kSeg()}${kHome()}
+  if (!ds.length && kShow()) return `<section class="band hband"><div class="wrap home">${kSeg()}${planBar()}${kHome()}${installTip()}
   <div class="lib-h"><h2>Мои колоды</h2><button class="btn" data-act="addMenu">+ Добавить</button></div></div></section>`;
   if (!ds.length) return `<section class="band"><div class="wrap">${emptyHome()}</div></section>`;
   const fl = folders(), loose = ds.filter(d => !d.folder);
   const tiles = [...fl.map((f, i) => classTile(f, ds.filter(d => d.folder === f), i)), loose.length ? classTile('', loose, fl.length) : ''].join('');
   const rec = ds.filter(d => d.used && d.used > (d.created || 0) + 1000).sort((a, b) => b.used - a.used).slice(0, 3);
-  return `<section class="band hband"><div class="wrap home">${kSeg()}${kHome()}${installTip()}${planBar()}
+  return `<section class="band hband"><div class="wrap home">${kSeg()}${planBar()}${kHome()}${installTip()}
   ${rec.length ? `<div class="lib-h"><h2>Недавние колоды</h2></div><div class="dlist">${rec.map(drow).join('')}</div>` : ''}${pathCard()}
   <div class="lib-h"><h2>Мои колоды</h2><button class="btn" data-act="addMenu">+ Добавить</button></div>
   <div class="ctiles">${tiles}</div></div></section>`;
@@ -642,12 +642,13 @@ function planBar() {
   const chip = (n, l, act) => `<button class="pchip" data-act="${act}" ${n ? '' : 'disabled'}><b>${n}</b><span>${l}</span></button>`;
   const nm = setts().name.trim(), lv = level(xpAll());
   const msg = next ? (R.n ? `Пора повторить ${revTxt(R).replace(/фраза$/, 'фразу')}${P.fresh.length ? `, а потом ${P.fresh.length} ${pl(P.fresh.length, 'новое слово', 'новых слова', 'новых слов')}` : ''}. Погрызём?` : P.fresh.length ? `Сегодня ${P.fresh.length} ${pl(P.fresh.length, 'новое слово', 'новых слова', 'новых слов')}. Погрызём?` : 'Есть сложные слова — разберём их вместе?') : sk ? `План выполнен! ${hi()[1]} Серия ${sk} ${pl(sk, 'день', 'дня', 'дней')} — завтра продолжим.` : 'На сегодня всё. Можно повторить любую колоду ниже.';
+  const empty = !decks().length, e0 = empty && kCur(), en = e0 && kNext(e0);
   const overNote = P.over ? `<br><span class="sm">Лимит повторений на сегодня: ещё ${P.over} подождут до завтра.</span>` : '';
   return `<div class="planbar"><div class="hrow"><div class="who"><span class="ava2">${nm ? esc(nm[0].toUpperCase()) : ME}</span><h1>${hi()[0]}${nm ? ', ' + esc(nm) : ''}!</h1></div><span class="flame${sk ? '' : ' off'}" title="Дней подряд">${FLAME}${sk}</span></div>
     <div class="lvl" data-act="xpHelp"><div class="lt"><span>${lv.name}, уровень ${lv.L}</span><span>${lv.cur} / ${lv.need} XP</span></div><div class="xbar"><span style="width:${lv.cur / lv.need * 100}%"></span></div></div>
-    <div class="mascot"><button type="button" class="bobbtn" data-act="bober" data-base="${!next && sk ? 'sleep' : ''}" aria-label="Бобр">${beaver(!next && sk ? 'sleep' : '')}</button><div class="bub" aria-live="polite">${msg}${overNote}</div></div>
+    <div class="mascot"><button type="button" class="bobbtn" data-act="bober" data-base="${!next && sk ? 'sleep' : ''}" aria-label="Бобр">${beaver(!next && sk ? 'sleep' : '')}</button><div class="bub" aria-live="polite">${empty ? 'Я буду приносить слова из уроков на повторение: трудные чаще, знакомые реже. Начнём с первых букв?' : msg}${overNote}</div></div>
     <div class="pchips">${chip(R.n, 'повторить', 'review')}${chip(P.fresh.length, 'новые', 'learnNew')}${chip(P.leech.length, 'сложные', 'leech')}</div>
-    ${next ? `<button class="btn go big-go" data-act="${next}">${next === 'review' ? 'Повторение на сегодня' : next === 'learnNew' ? 'Учить новые слова' : 'Сложные слова'}<small>около ${mins} мин</small></button>` : ''}</div>`;
+    ${next ? `<button class="btn go big-go" data-act="${next}">${next === 'review' ? 'Повторение на сегодня' : next === 'learnNew' ? 'Учить новые слова' : 'Сложные слова'}<small>около ${mins} мин</small></button>` : en ? `<button class="btn go big-go" data-act="kStep" data-id="${e0}" data-l="${en[0]}" data-s="${en[1]}">Начать первый урок</button>` : ''}</div>`;
 }
 /* ---------- класс ---------- */
 function vFolder() {
