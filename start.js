@@ -34,9 +34,11 @@ K._.S = { W, list, rot, pick, rd, lines };
 
 const CHT = K._.CHT;
 /* видео с ютуба к занятиям: номер занятия → [код ролика, что в нём, канал, длина] (автор 30.12) */
-const VID = { 0: ['KBzgR_m0xY0', 'Весь алфавит: как звучат и пишутся буквы', 'Хинди-легко!', '6 минут'], 3: ['PpJ2QoG0lRE', 'Все гласные', 'Хинди из Индии', '4 минуты'],
+const VID = { 0: ['KBzgR_m0xY0', 'Весь алфавит: как звучат и пишутся буквы', 'Хинди-легко!', '6 минут'], 3: ['PpJ2QoG0lRE', 'Все гласные', 'Хинди из Индии', '4 минуты', 'CJjONwBv24A', 'Назализация: как произносить гласные в нос', 'ProHindi', '7 минут'],
   6: ['-slTqzqHxgY', 'Зубные и ретрофлексные согласные', 'Hindi Vindi', '2 минуты'], 7: ['mt1pIm0HdP8', 'Придыхательные согласные', 'ProHindi', '6 минут'] };
-const video = n => { const v = VID[n]; return v ? `<h3>Послушайте, как это звучит</h3><p>${v[1]}. Канал «${v[2]}», ${v[3]}.</p><p><a class="btn" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener">Смотреть на YouTube</a></p>` : ''; };
+const video = n => { const v = VID[n] || []; let h = '';
+  for (let i = 0; i < v.length; i += 4) h += `<p>${v[i + 1]}. Канал «${v[i + 2]}»${v[i + 3] ? ', ' + v[i + 3] : ''}.</p><p><a class="btn" href="https://www.youtube.com/watch?v=${v[i]}" target="_blank" rel="noopener">Смотреть на YouTube</a></p>`;
+  return h && '<h3>Послушайте, как это звучит</h3>' + h; };
 const A0 = [
 { t: 'Письмо и первые буквы', L: 'अ а, आ аа, क ка, न на, म ма, ल ла, ब ба', sg: 'आ',
   w: `नाम = Имя ; m

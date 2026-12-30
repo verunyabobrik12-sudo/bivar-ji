@@ -1,4 +1,4 @@
-const V = 'hindi-nul-v115-' + '4';
+const V = 'hindi-nul-v115-' + '5';
 const SHELL = ['./', 'index.html', 'styles.css', 'fonts/fonts.css', 'fonts/nunito-latin.woff2', 'fonts/nunito-latin-ext.woff2', 'fonts/nunito-cyrillic.woff2', 'fonts/nunito-cyrillic-ext.woff2', 'app.js', 'kurs-hi.js', 'kurs-hi2.js', 'kurs-hi3.js', 'kurs-hi4.js', 'kurs-hi5.js', 'kurs-hi6.js', 'kurs-hi7.js', 'kurs-hi8.js', 'kurs-hi9.js', 'kurs-hi10.js', 'kurs-hi11.js', 'start-chtenie.js', 'start.js', 'start-praktika.js', 'start-frazy.js', 'start-temy.js', 'start-legche.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'assets/bob/idle.webp', 'assets/bob/blink.webp', 'assets/bob/joy.webp', 'assets/bob/slap.webp', 'assets/bob/think.webp', 'assets/bob/love.webp', 'assets/bob/sleep.webp'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hindi-nul-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
